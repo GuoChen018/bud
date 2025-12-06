@@ -1,0 +1,8 @@
+{
+  "content": [
+    "tailwindcss",
+    "autoprefixer",
+    "postcss"
+  ]
+}
+

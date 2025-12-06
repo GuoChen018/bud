@@ -1,0 +1,78 @@
+{
+  "name": "cursor-chat-overlay",
+  "version": "0.1.0",
+  "description": "AI chat overlay accessible via keyboard shortcut",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:main\" \"npm run dev:renderer\" \"wait-on http://localhost:5173 && npm start\"",
+    "dev:main": "tsc -w --project tsconfig.main.json",
+    "dev:renderer": "vite",
+    "build": "tsc --project tsconfig.main.json && vite build",
+    "build:main": "tsc --project tsconfig.main.json",
+    "build:renderer": "vite build",
+    "config:set": "tsc --project tsconfig.main.json && node dist/main/config-setup.js",
+    "start": "electron .",
+    "package": "electron-builder",
+    "package:mac": "electron-builder --mac",
+    "package:win": "electron-builder --win",
+    "package:linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "electron",
+    "overlay",
+    "ai",
+    "chat"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@types/screenshot-desktop": "^1.15.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "wait-on": "^9.0.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.1",
+    "@tavily/core": "^0.5.12",
+    "electron-store": "^8.1.0",
+    "marked": "^16.4.1",
+    "openai": "^4.20.1",
+    "opencv.js": "^1.2.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "screenshot-desktop": "^1.15.0",
+    "sharp": "^0.33.1",
+    "tesseract.js": "^6.0.1"
+  },
+  "build": {
+    "appId": "com.cursorchat.overlay",
+    "productName": "Cursor Chat Overlay",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

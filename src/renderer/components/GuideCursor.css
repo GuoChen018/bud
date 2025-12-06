@@ -1,0 +1,165 @@
+.guide-cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  padding: 20px; /* Prevent cut-off at edges */
+}
+
+/* Custom cursor pointer */
+.guide-cursor-pointer {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 10000;
+  transition: top 0.5s cubic-bezier(0.25, 0.8, 0.25, 1),
+              left 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Pointer tip is at top-left of SVG - account for filter padding and stroke */
+  transform: translate(0px, 0px);
+}
+
+
+/* Message bubble */
+.guide-message-bubble {
+  position: absolute;
+  min-width: 240px;
+  max-width: 360px;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 16px;
+  padding: 12px 16px;
+  pointer-events: auto; /* Allow interaction with the bubble */
+  z-index: 9999;
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.1),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.06),
+    0px 1px 2px -1px rgba(0, 0, 0, 0.1),
+    0px 2px 4px 0px rgba(0, 0, 0, 0.08),
+    0px 4px 12px rgba(0, 0, 0, 0.4);
+  animation: bubbleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transition: top 0.5s cubic-bezier(0.25, 0.8, 0.25, 1),
+              left 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes bubbleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bubble-step-info {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  user-select: none;
+}
+
+.bubble-content {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  user-select: none;
+  margin-bottom: 12px;
+}
+
+/* Reduce padding and margin when in loading state (no buttons shown) */
+.guide-message-bubble.loading {
+  padding: 12px 16px;
+}
+.guide-message-bubble.loading .bubble-content {
+  margin-bottom: 0;
+}
+
+/* Shimmer effect for loading states */
+.guide-message-bubble.loading .bubble-content {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.5) 30%,
+    rgba(255, 255, 255, 1) 40%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.bubble-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bubble-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 50px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.15),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.05),
+    0px 1px 2px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+.bubble-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.2),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.05),
+    0px 2px 4px rgba(0, 0, 0, 0.15),
+    0px 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.bubble-btn:active {
+  transform: translateY(0);
+}
+
+
+/* Remove the arrow - user requested */
+.bubble-arrow {
+  display: none;
+}
+
+/* Flip tooltip to left side when near screen edge */
+.guide-message-bubble.flip-left {
+  transform-origin: right center;
+}
+

@@ -1,0 +1,51 @@
+.screen-capture-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  cursor: crosshair;
+  /* Completely transparent overlay - user should see everything clearly */
+  background: transparent !important;
+  backdrop-filter: none;
+  /* Ensure it covers everything */
+  pointer-events: auto !important;
+}
+
+.capture-instructions {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  text-align: center;
+  z-index: 10001;
+  pointer-events: none;
+}
+
+.capture-instructions p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.capture-instructions .subtitle {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+
+.selection-box {
+  position: absolute;
+  border: 3px solid #4A9EFF;
+  background: rgba(74, 158, 255, 0.2);
+  pointer-events: none;
+  z-index: 10002;
+  /* Remove the dark box-shadow that was making everything black */
+}
+

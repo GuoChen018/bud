@@ -1,0 +1,427 @@
+.chat-window {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  background: transparent !important;
+  position: relative;
+}
+
+.chat-input-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px; /* Space for shadow blur */
+}
+
+.chat-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 12px;
+  gap: 12px;
+  width: fit-content;
+  min-width: 200px;
+  position: relative;
+  background: rgba(40, 40, 40, 0.95);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 20px;
+  /* Multi-layered shadow system that works in both light and dark modes */
+  box-shadow:
+    /* Subtle border replacement - light edge for dark backgrounds */
+    0px 0px 0px 1px rgba(255, 255, 255, 0.1),
+    /* Subtle border replacement - dark edge for light backgrounds */
+    0px 0px 0px 1px rgba(0, 0, 0, 0.06),
+    /* Close subtle shadow for definition */
+    0px 1px 2px -1px rgba(0, 0, 0, 0.1),
+    /* Medium depth shadow */
+    0px 2px 4px 0px rgba(0, 0, 0, 0.08),
+    /* Main elevation shadow - fits in 20px padding */
+    0px 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+textarea.chat-input {
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  outline: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  resize: none !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  min-width: 200px !important;
+  min-height: 21px !important;
+  max-height: 100px !important;
+  width: 100% !important;
+  transition: none !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  field-sizing: content !important;
+}
+
+.chat-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.captured-image-indicator {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: visible;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.captured-image-indicator img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.remove-image {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 0, 0, 0.9);
+  color: white;
+  border: 2px solid white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  z-index: 10;
+  font-weight: bold;
+}
+
+.screen-capture-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+}
+
+.markdown-content {
+  width: 100%;
+}
+
+.conversation-card {
+  background: rgba(21, 21, 21, 0.95);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 28px;
+  /* Multi-layered shadow system */
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.1),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.06),
+    0px 1px 2px -1px rgba(0, 0, 0, 0.1),
+    0px 2px 4px 0px rgba(0, 0, 0, 0.08),
+    0px 3px 8px rgba(0, 0, 0, 0.3);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 268px;
+  min-height: 200px;
+  max-height: 600px;
+  overflow-y: auto;
+  animation: morphIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes morphIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.conversation-user-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(40, 40, 40, 0.95);
+  border-radius: 20px;
+  /* Subtle shadow system */
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.12),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.04),
+    0px 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.conversation-images {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.conversation-images img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.conversation-question {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.5;
+}
+
+.conversation-ai-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.conversation-status {
+  font-size: 14px;
+  font-weight: 400;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.5) 30%,
+    rgba(255, 255, 255, 1) 40%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Collapsed task bar (shown during guidance mode) */
+.collapsed-task-bar {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 20px;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Roboto', sans-serif;
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.1),
+    0px 1px 2px rgba(0, 0, 0, 0.1),
+    0px 2px 4px rgba(0, 0, 0, 0.08),
+    0px 4px 8px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.conversation-response {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Shimmer effect while AI is streaming response */
+.conversation-response.streaming {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.85) 30%,
+    rgba(255, 255, 255, 1) 40%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.7) 100%
+  );
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Markdown list styling */
+.conversation-response ul,
+.conversation-response ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.conversation-response li {
+  margin: 4px 0;
+  padding-left: 8px;
+}
+
+/* Nested lists */
+.conversation-response ul ul,
+.conversation-response ol ol,
+.conversation-response ul ol,
+.conversation-response ol ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+/* Paragraph spacing in lists */
+.conversation-response li p {
+  margin: 0;
+}
+
+/* Code blocks in markdown */
+.conversation-response pre {
+  margin: 8px 0;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.conversation-response code {
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Courier New', monospace;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.conversation-response pre code {
+  background: none;
+  padding: 0;
+}
+
+.conversation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: morphIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+  transform-origin: top center;
+}
+
+@keyframes morphIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scaleY(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.conversation-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.conversation-action-btn {
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 50px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.15),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.05),
+    0px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.conversation-action-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.2),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.05),
+    0px 2px 4px rgba(0, 0, 0, 0.15),
+    0px 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.conversation-action-btn:active {
+  transform: translateY(0);
+}
+
+.conversation-follow-up {
+  width: 100%;
+}
+
+.conversation-follow-up-input {
+  width: 100%;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.12),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.04),
+    0px 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.conversation-follow-up-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0px 0px 0px 1px rgba(255, 255, 255, 0.2),
+    0px 0px 0px 1px rgba(0, 0, 0, 0.04),
+    0px 1px 3px rgba(0, 0, 0, 0.12),
+    0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.conversation-follow-up-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
