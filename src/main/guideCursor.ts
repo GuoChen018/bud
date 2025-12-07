@@ -126,6 +126,22 @@ export function hideGuideCursor(): void {
 }
 
 /**
+ * Resets the guide cursor position to center of screen
+ */
+export function resetGuideCursorPosition(): void {
+  if (guideCursorWindow && !guideCursorWindow.isDestroyed()) {
+    const primaryDisplay = screen.getPrimaryDisplay();
+    const { width, height } = primaryDisplay.workAreaSize;
+    guideCursorWindow.webContents.send('update-cursor-position', {
+      x: Math.round(width / 2),
+      y: Math.round(height / 2),
+      message: 'Preparing guidance...',
+      stepInfo: ''
+    });
+  }
+}
+
+/**
  * Moves the guide cursor to a new position
  */
 export function moveGuideCursor(position: { x: number; y: number; message?: string; stepInfo?: string }): void {

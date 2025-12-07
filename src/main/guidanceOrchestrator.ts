@@ -68,11 +68,18 @@ class GuidanceOrchestrator extends EventEmitter {
       // Keep the window hidden during guidance - guide cursor shows the task info
       // Don't restore/show the main window here
       
-      // Show cursor IMMEDIATELY at screen center with loading message
+      // Reset cursor position to center BEFORE showing to avoid race condition
       const { screen } = require('electron');
       const primaryDisplay = screen.getPrimaryDisplay();
       const { width, height } = primaryDisplay.workAreaSize;
       
+      // Reset position first (sends IPC to renderer to update state)
+      guideCursor.resetGuideCursorPosition();
+      
+      // Small delay to ensure renderer processes the reset
+      await new Promise(resolve => setTimeout(resolve, 50));
+      
+      // Now show cursor at screen center with loading message
       guideCursor.showGuideCursor({
         x: Math.round(width / 2),
         y: Math.round(height / 2),
@@ -420,6 +427,7 @@ class GuidanceOrchestrator extends EventEmitter {
     this.state.currentStep = 0;
     this.state.plan = null;
     this.positionCache.clear(); // Clear cache when guidance ends
+    this.lastKnownPosition = null; // Reset cursor position tracking
     this.emit('guidance-stopped');
   }
 
