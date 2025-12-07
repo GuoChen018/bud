@@ -1,0 +1,24 @@
+---
+type: alwaysApply
+description: App restart behavior for Electron app - kill processes and restart in same terminal
+alwaysApply: true
+---
+
+# App Restart (Reuse Same Terminal)
+
+- After making code changes, restart the app by reusing the existing terminal
+- Command: `pkill -f electron && pkill -f vite && sleep 2 && npm run dev`
+- Run this in the SAME terminal that was running the app (don't create a new terminal)
+- The terminal will show the killed processes, then start the new dev server
+- Only restart when:
+  * Code files were actually modified (not just read)
+  * Hot reload won't work (main process changes, config changes, etc.)
+- Don't restart when:
+  * Just reading/explaining code
+  * User explicitly says "don't restart" or "just check"
+  * Making multiple changes (wait until done)
+  * Only asking questions
+- If changes don't appear after restart, escalate:
+  * First try: Clear Vite cache (`rm -rf node_modules/.vite`)
+  * Then try: Full rebuild (`rm -rf dist/renderer` and rebuild)
+  * Last resort: Nuclear option (full clean install)
